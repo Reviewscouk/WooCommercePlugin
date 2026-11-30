@@ -1,9 +1,10 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 if (!defined('ABSPATH')) {
     exit;
 }
 
-global $refresh_cron_feed;
+global $reviewsio_refresh_cron_feed;
 
 // Initialize the WordPress File System API
 if (!function_exists('request_filesystem_credentials')) {
@@ -19,12 +20,12 @@ if (WP_Filesystem()) {
     if (!$wp_filesystem->exists($filesDirectory)) {
         $wp_filesystem->mkdir($filesDirectory, 0777, true);
     }
-    $url = $_SERVER['REQUEST_URI'];
+    $url = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
     $refreshFeed = explode('?', $url);
     $csvFilePath = $filesDirectory . 'product_feed.csv';
 
     // Download from plugin directory if file exists
-    if ($wp_filesystem->exists($csvFilePath) && !in_array('refresh', $refreshFeed) && !$refresh_cron_feed) {
+    if ($wp_filesystem->exists($csvFilePath) && !in_array('refresh', $refreshFeed) && !$reviewsio_refresh_cron_feed) {
         header('Content-Description: File Transfer');
         header('Content-Type: application/octet-stream');
         header('Content-Disposition: attachment; filename=' . basename($csvFilePath));
@@ -34,7 +35,7 @@ if (WP_Filesystem()) {
         header('Content-Length: ' . $wp_filesystem->size($csvFilePath));
         ob_clean();
         flush();
-        readfile($csvFilePath);
+        echo $wp_filesystem->get_contents($csvFilePath); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         exit;
     }
 
@@ -94,7 +95,7 @@ if (WP_Filesystem()) {
     }
 
     // Add header row to CSV content
-    $csv_contents .= implode(',', array_map('esc_csv', $headerArray)) . "\n";
+    $csv_contents .= implode(',', array_map('reviewsio_esc_csv', $headerArray)) . "\n";
 
     // Loop through records in batches and append to csv file
     while (true) {
@@ -113,9 +114,9 @@ if (WP_Filesystem()) {
 
         // Add product rows
         $productArray = [];
-        processProducts($productArray, $products, $headerArray, $customProductAttributes);
+        reviewsio_processProducts($productArray, $products, $headerArray, $customProductAttributes);
         foreach ($productArray as $fields) {
-            $csv_contents .= implode(',', array_map('esc_csv', $fields)) . "\n";
+            $csv_contents .= implode(',', array_map('reviewsio_esc_csv', $fields)) . "\n";
         }
 
         $offset += $batch_size;
@@ -135,12 +136,12 @@ if (WP_Filesystem()) {
     wp_die('Failed to initialize the WordPress File System API.');
 }
 
-function esc_csv($field)
+function reviewsio_esc_csv($field)
 {
     return '"' . str_replace('"', '""', $field) . '"';
 }
 
-function processProducts(&$productArray, $products, $headerArray, $customProductAttributes)
+function reviewsio_processProducts(&$productArray, $products, $headerArray, $customProductAttributes)
 {
     foreach ($products as $product) {
         $_pf      = new WC_Product_Factory();

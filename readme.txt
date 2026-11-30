@@ -2,7 +2,7 @@
 Contributors: Reviewscouk
 Tags: Reviews, Seller Ratings, Google Reviews, Company Reviews, Stars in Adwords
 Author URI: https://www.reviews.io
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable Tag: 1.5.9
 License: GPLv3 or later

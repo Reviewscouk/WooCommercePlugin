@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-	jQuery(".widget-active-state").change(function (e) {
+	jQuery(".widget-active-state").on("change", function (e) {
 		if (e.target.value != "1") return;
 		getWidgetOptionsList(this.id.slice(3));
 	});

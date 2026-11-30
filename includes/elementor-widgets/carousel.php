@@ -1,6 +1,6 @@
 <?php
 
-class CarouselWidget extends \Elementor\Widget_Base {
+class Reviewsio_CarouselWidget extends \Elementor\Widget_Base {
 
 	public function get_name() 
 	{
@@ -9,7 +9,7 @@ class CarouselWidget extends \Elementor\Widget_Base {
 
 	public function get_title() 
 	{
-		return esc_html__( 'Carousel Widget', 'textdomain' );
+		return esc_html__( 'Carousel Widget', 'reviewscouk-for-woocommerce' );
 	}
 
 	public function get_icon() 
@@ -47,7 +47,7 @@ class CarouselWidget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			[
-				'label' => esc_html__( 'Widget Settings', 'textdomain' ),
+				'label' => esc_html__( 'Widget Settings', 'reviewscouk-for-woocommerce' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 				]
 			);
@@ -70,8 +70,8 @@ class CarouselWidget extends \Elementor\Widget_Base {
 			'sku',
 			[
 				'type' => \Elementor\Controls_Manager::TEXT,
-				'label' => esc_html__( 'SKU', 'textdomain' ),
-				'placeholder' => esc_html__( 'Optional', 'textdomain' ),
+				'label' => esc_html__( 'SKU', 'reviewscouk-for-woocommerce' ),
+				'placeholder' => esc_html__( 'Optional', 'reviewscouk-for-woocommerce' ),
 				'description' => "Add product specific SKU's seperated by a semi-colon (;) without gaps.",
 
 			]
