@@ -84,8 +84,8 @@ if (!class_exists('WooCommerce_Reviews')) {
         protected $env  = 'live'; // change to 'dev' for testing and setup your urls !!! DON'T forget to revert when push to live !!!
         protected $urls = [
             'widget' => 'http://widgets:8040/',
-            'dash'   => 'https://dashboard.test/',
-            'api'    => 'http://restapi.test/',
+            'dash'   => 'http://dash.reviews.local/',
+            'api'    => 'http://restapi.ddev.site/',
         ];
 
         protected $numWidgets = 0;
@@ -662,6 +662,11 @@ if (!class_exists('WooCommerce_Reviews')) {
                 $phone = $order->get_billing_phone();
             }
 
+            $order_date = $this->getOrderDate($order);
+            if ($order_date) {
+                $data['order_date'] = $order_date;
+            }
+
             // format phone number and send
             if (!empty($phone)) {
                 $dialing_code = WC()->countries->get_country_calling_code($country_code);
@@ -680,6 +685,25 @@ if (!class_exists('WooCommerce_Reviews')) {
             if (get_option('REVIEWSio_api_key') != '' && get_option('REVIEWSio_store_id') != '' && get_option('REVIEWSio_send_product_review_invitation') == '1') {
                 $this->apiPost('invitation', $data);
             }
+        }
+
+        /**
+         * The invitation API rejects the whole request when order_date is not a YYYY-MM-DD date
+         * on or before tomorrow (UTC), so anything outside that range is left out instead.
+         */
+        protected function getOrderDate($order)
+        {
+            $created = $order->get_date_created();
+            if (!$created) {
+                return null;
+            }
+
+            $date = $created->date('Y-m-d');
+            if ($date > gmdate('Y-m-d', time() + DAY_IN_SECONDS)) {
+                return null;
+            }
+
+            return $date;
         }
 
         function add_async_attribute($tag, $handle)
