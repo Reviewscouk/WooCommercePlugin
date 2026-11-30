@@ -1649,7 +1649,7 @@ if (!defined('ABSPATH')) {
                                         </div>
                                         <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
                                             <!-- <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/reviewsio-widgets-2x.png', dirname(__FILE__))); ?>"> -->
-3                                        </div>
+                                        </div>
                                     </div>
                                     <div class="u-hr u-marginTop--md u-marginBottom--md"></div>
 
