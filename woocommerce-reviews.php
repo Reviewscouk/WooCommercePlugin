@@ -90,7 +90,7 @@ if (!class_exists('WooCommerce_Reviews')) {
 
         protected $numWidgets = 0;
         protected $richsnippet_shortcode_url = '';
-        protected $appVersion = '1.5.9';
+        protected $appVersion = '1.6.0';
 
 
         public function __construct()
