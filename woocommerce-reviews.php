@@ -5,19 +5,19 @@ if (!defined('ABSPATH')) {
 }
 
 // Guard for malformed requests like ?page[]=x make $_GET['page'] an array, which fatals WordPress core further down this request.
-if (is_admin() && isset($_GET['page']) && !is_string($_GET['page'])) {
+if (is_admin() && isset($_GET['page']) && !is_string($_GET['page'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     unset($_GET['page']);
 }
 
 /**
  * Plugin Name: REVIEWS.io for WooCommerce
- * Depends: WooCommerce
+ * Requires Plugins: woocommerce
  * Plugin URI: https://wordpress.org/plugins/reviewscouk-for-woocommerce/
  * Description: REVIEWS.io is an all-in-one solution for your review strategy. Collect company, product, video, and photo reviews to increase your conversation rate both in your store and on Google.
  * Author: Reviews.co.uk
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
- * Version: 1.5.9
+ * Version: 1.6.0
  *
  * WC requires at least: 3.0.0
  * WC tested up to: 8.0.3
@@ -32,13 +32,13 @@ use Automattic\WooCommerce\Utilities\OrderUtil;
  * Declare compatibility with WC features.
  *
  */
-function declare_wc_compatibility()
+function reviewsio_declare_wc_compatibility()
 {
     if (class_exists('\Automattic\WooCommerce\Utilities\FeaturesUtil')) {
         FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true);
     }
 }
-add_action('before_woocommerce_init', 'declare_wc_compatibility');
+add_action('before_woocommerce_init', 'reviewsio_declare_wc_compatibility');
 
 /**
  * Initialise plugin
@@ -46,11 +46,11 @@ add_action('before_woocommerce_init', 'declare_wc_compatibility');
  */
 function reviewsio_admin_scripts()
 {
-    $appVersion = '1.5.9';
+    $appVersion = '1.6.0';
     // Register scripts
-    wp_enqueue_script('reviewsio-admin-script', plugins_url('/js/admin-script.js', __FILE__), [], $appVersion, false);
-    wp_enqueue_script('reviewsio-widget-options-script', plugins_url('/js/widget-options-script.js', __FILE__), [], $appVersion, false);
-    wp_enqueue_script('reviewsio-widget-options-color-pickr', 'https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/pickr.min.js', [], $appVersion, false);
+    wp_enqueue_script('reviewsio-admin-script', plugins_url('/js/admin-script.js', __FILE__), ['jquery'], $appVersion, false);
+    wp_enqueue_script('reviewsio-widget-options-script', plugins_url('/js/widget-options-script.js', __FILE__), ['jquery'], $appVersion, false);
+    wp_enqueue_script('reviewsio-widget-options-color-pickr', plugins_url('/js/pickr.min.js', __FILE__), [], $appVersion, false);
     // Pass PHP options to JS
     $js_scripts = ['reviewsio-admin-script', 'reviewsio-widget-options-script'];
     $store_id = get_option('REVIEWSio_store_id');
@@ -65,7 +65,7 @@ function reviewsio_admin_scripts()
     // Register styles
     wp_register_style('reviewsio-dashboard-style',  'https://assets.reviews.io/css/dashboard.css', array(), $appVersion, false);
     wp_register_style('reviewsio-icons-style',  'https://assets.reviews.io/iconfont/reviewsio-icons/style.css', array(), $appVersion, false);
-    wp_register_style('reviewsio-color-pickr-style',  'https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/nano.min.css', array(), $appVersion, false);
+    wp_register_style('reviewsio-color-pickr-style',  plugins_url('/css/pickr-nano.min.css', __FILE__), array(), $appVersion, false);
     wp_enqueue_style('reviewsio-dashboard-style');
     wp_enqueue_style('reviewsio-icons-style');
     wp_enqueue_style('reviewsio-color-pickr-style');
@@ -90,7 +90,7 @@ if (!class_exists('WooCommerce_Reviews')) {
 
         protected $numWidgets = 0;
         protected $richsnippet_shortcode_url = '';
-        protected $appVersion = '1.5.9';
+        protected $appVersion = '1.6.0';
 
 
         public function __construct()
@@ -234,8 +234,33 @@ if (!class_exists('WooCommerce_Reviews')) {
                 "order_processing_offset_days"
             ];
 
+            $textareaOptions = [
+                "widget_custom_css",
+                "carousel_custom_styles",
+                "polaris_custom_styles",
+                "custom_reviews_widget_styles",
+                "footer_custom_script",
+                "widget_custom_header_config",
+                "widget_custom_filtering_config",
+                "widget_custom_reviews_config"
+            ];
+
+            $checkboxOptions = [
+                "footer_show_on_homepage",
+                "footer_show_on_collection_pages"
+            ];
+
             foreach ($options as $o) {
-                register_setting('woocommerce-reviews', $optionsPrefix . $o);
+                $sanitizeCallback = in_array($o, $textareaOptions) ? 'sanitize_textarea_field' : 'sanitize_text_field';
+                register_setting('woocommerce-reviews', $optionsPrefix . $o, ['sanitize_callback' => function ($value) use ($sanitizeCallback, $optionsPrefix, $o, $checkboxOptions) {
+                    if ($value === null && !in_array($o, $checkboxOptions)) {
+                        return get_option($optionsPrefix . $o);
+                    }
+                    if ($o === 'footer_custom_script' && current_user_can('unfiltered_html')) {
+                        return $value;
+                    }
+                    return $sanitizeCallback($value);
+                }]);
 
                 if (get_option($o) && !get_option($optionsPrefix . $o) && !get_option($optionsPrefix . "new_variables_set")) {
                     update_option(($optionsPrefix . $o), get_option($o));
@@ -282,10 +307,10 @@ if (!class_exists('WooCommerce_Reviews')) {
 
         public function load_page()
         {
-            if (!isset($_GET['_wpnonce']) || !wp_verify_nonce($_GET['_wpnonce'], 'reviewscouk_menu_nonce')) {
+            if (!isset($_GET['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'reviewscouk_menu_nonce')) {
                 //wp_die('Nonce verification failed.');
             }
-            if (isset($_GET['settings-updated']) && $_GET['settings-updated']) {
+            if (isset($_GET['settings-updated']) && sanitize_text_field(wp_unslash($_GET['settings-updated']))) {
                 try {
                     $this->afterSettingsUpdated();
                 } catch (Throwable $e) {
@@ -301,7 +326,7 @@ if (!class_exists('WooCommerce_Reviews')) {
             if ($logger) {
                 $logger->error($message, array('source' => 'reviewsio'));
             } else {
-                error_log('[reviewsio] ' . $message);
+                error_log('[reviewsio] ' . $message); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
             }
 
             $this->maybeSendDiagnosticLog($message);
@@ -338,7 +363,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                     )),
                 ));
             } catch (Throwable $e) {
-                error_log('[reviewsio] diagnostic log send threw: ' . $e->getMessage());
+                error_log('[reviewsio] diagnostic log send threw: ' . $e->getMessage()); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
             }
         }
 
@@ -475,7 +500,7 @@ if (!class_exists('WooCommerce_Reviews')) {
         public function reviews_settings_page()
         {
             if (!current_user_can('manage_options')) {
-                wp_die(esc_html(__('You do not have sufficient permissions to access this page.')));
+                wp_die(esc_html(__('You do not have sufficient permissions to access this page.', 'reviewscouk-for-woocommerce')));
             }
             include sprintf("%s/includes/settings-page.php", dirname(__FILE__));
         }
@@ -483,8 +508,8 @@ if (!class_exists('WooCommerce_Reviews')) {
         // Schedule a cron event for product feed
         public function schedule_product_feed_event()
         {
-            $cron_frequency = get_option('REVIEWSio_product_feed_cron_frequency');
-            $current_cron_frequency = get_option('REVIEWSio_current_product_feed_cron_frequency');
+            $cron_frequency = get_option('REVIEWSio_product_feed_cron_frequency') ?: 'daily';
+            $current_cron_frequency = wp_get_schedule('reviewsio_process_product_feed_event');
 
             if ($cron_frequency !== $current_cron_frequency) {
                 wp_clear_scheduled_hook('reviewsio_process_product_feed_event');
@@ -503,8 +528,8 @@ if (!class_exists('WooCommerce_Reviews')) {
             // file_put_contents($log_file, $message, FILE_APPEND);
 
             // Force product feed update
-            global $refresh_cron_feed;
-            $refresh_cron_feed = true;
+            global $reviewsio_refresh_cron_feed;
+            $reviewsio_refresh_cron_feed = true;
 
             $this->process_product_feed();
         }
@@ -519,7 +544,7 @@ if (!class_exists('WooCommerce_Reviews')) {
          */
         public function process_recent_orders()
         {
-            wp_reset_query();
+            wp_reset_postdata();
             if (get_option('REVIEWSio_enable_cron')) {
 
                 if ($this->is_hpos_enabled()) {
@@ -527,7 +552,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                         $offset_days = get_option('REVIEWSio_order_processing_offset_days');
                         $orders = wc_get_orders(array(
                             'limit'        => 30,
-                            'meta_key'     => '_reviewscouk_status',
+                            'meta_key'     => '_reviewscouk_status', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
                             'meta_compare' => 'NOT EXISTS',
                             'type'         => array_diff(wc_get_order_types(), ['shop_order_refund', 'shop_order_placehold']),
                             'status'       => array('wc-completed'),
@@ -536,7 +561,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                     } else {
                         $orders = wc_get_orders(array(
                             'limit'        => 30,
-                            'meta_key'     => '_reviewscouk_status',
+                            'meta_key'     => '_reviewscouk_status', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
                             'meta_compare' => 'NOT EXISTS',
                             'type'         => array_diff(wc_get_order_types(), ['shop_order_refund', 'shop_order_placehold']),
                             'status'       => array('wc-completed'),
@@ -545,7 +570,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                 } else {
                     $orders = get_posts(array(
                         'numberposts'  => 30,
-                        'meta_key'     => '_reviewscouk_status',
+                        'meta_key'     => '_reviewscouk_status', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
                         'meta_compare' => 'NOT EXISTS',
                         'post_type'    => array_diff(wc_get_order_types(), ['shop_order_refund', 'shop_order_placehold']),
                         'post_status'  => array('wc-completed'),
@@ -1015,7 +1040,7 @@ if (!class_exists('WooCommerce_Reviews')) {
 
         private function carouselInlineScript($widgetNum, $skus, $carouselType)
         {
-            $script = <<<CAROUSEL
+            $script = <<<'CAROUSEL'
                 window.addEventListener('load', function() {
                     let carouselStylesheet = document.createElement('link');
                     carouselStylesheet.type = 'text/css';
@@ -1034,7 +1059,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                 })
             CAROUSEL;
 
-            $options = <<<CAROUSEL_DEFAULT_OPTIONS
+            $options = <<<'CAROUSEL_DEFAULT_OPTIONS'
                 options: {
                     general: {
                         review_type: 'company, product',
@@ -1342,7 +1367,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                 $offer = '{
                     "@type": "Offer",
                     "itemCondition": "NewCondition",
-                    "availability": " ' . esc_js($this->formatAvailability($prod->get_stock_status())) . '",
+                    "availability": "' . esc_js($this->formatAvailability($prod->get_stock_status())) . '",
                     "price": "' . esc_js($prod->get_price()) . '",
                     "priceCurrency": "' . esc_js(get_woocommerce_currency()) . '",
                     "sku": "' . esc_js($skus[0]) . '",
@@ -1381,20 +1406,20 @@ if (!class_exists('WooCommerce_Reviews')) {
                     $baseData = [
                         "@context" => "http://schema.org",
                         "@type" => "Product",
-                        "name" => esc_js(htmlspecialchars($prod->get_name())),
-                        "image" => esc_js($image[0] ?? ''),
-                        "description" => wp_json_encode(apply_filters('REVIEWSio_description', htmlspecialchars(wp_strip_all_tags($prod->get_description())), $prod)),
+                        "name" => $prod->get_name(),
+                        "image" => $image[0] ?? '',
+                        "description" => apply_filters('REVIEWSio_description', html_entity_decode(wp_strip_all_tags($prod->get_description()), ENT_QUOTES, 'UTF-8'), $prod),
                         "brand" => [
                             "@type" => "Brand",
-                            "name: " => apply_filters('REVIEWSio_brand', (htmlspecialchars(!empty($brand) ? esc_js($brand) : esc_js(get_bloginfo("name")))), $prod)
+                            "name" => apply_filters('REVIEWSio_brand', html_entity_decode((!empty($brand) ? $brand : get_bloginfo("name")), ENT_QUOTES, 'UTF-8'), $prod)
                         ],
-                        "offers" => [json_decode('[' . rtrim(wp_kses($offer, []), ',') . ']')]
+                        "offers" => json_decode('[' . rtrim(wp_kses($offer, []), ',') . ']')
                     ];
 
                     $snippets = $this->getServerSideSnippets(implode(';', $skus), $baseData);
 
                     if ($snippets) {
-                        echo ("<script type='application/ld+json'>" . wp_json_encode($snippets,  JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>");
+                        echo ("<script type='application/ld+json'>" . wp_json_encode($snippets,  JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . "</script>");
                     }
                 } else {
                     wp_add_inline_script('reviewsio-rich-snippet', '
@@ -1405,12 +1430,12 @@ if (!class_exists('WooCommerce_Reviews')) {
                         data:{
                             "@context": "http://schema.org",
                             "@type": "Product",
-                            "name": "' . esc_js(htmlspecialchars($prod->get_name())) . '",
-                            image: "' . (esc_js($image[0] ?? "")) . '",
-                            description: ' . wp_json_encode(apply_filters('REVIEWSio_description', htmlspecialchars(wp_strip_all_tags($prod->get_description())), $prod)) . ',
+                            "name": ' . wp_json_encode($prod->get_name()) . ',
+                            image: ' . wp_json_encode($image[0] ?? "") . ',
+                            description: ' . wp_json_encode(apply_filters('REVIEWSio_description', html_entity_decode(wp_strip_all_tags($prod->get_description()), ENT_QUOTES, 'UTF-8'), $prod)) . ',
                             brand: {
                             "@type": "Brand",
-                            name: "' . wp_kses(apply_filters('REVIEWSio_brand', (htmlspecialchars(!empty($brand) ? esc_js($brand) : esc_js(get_bloginfo("name")))), $prod), []) . '"
+                            name: ' . wp_json_encode(apply_filters('REVIEWSio_brand', html_entity_decode((!empty($brand) ? $brand : get_bloginfo("name")), ENT_QUOTES, 'UTF-8'), $prod)) . '
                             },
                             ' . wp_kses(apply_filters('REVIEWSio_snippet', "", $prod), []) . '
                             offers: [' . ($offer) . ']
@@ -1550,7 +1575,8 @@ if (!class_exists('WooCommerce_Reviews')) {
         public function redirect_hook($page_template)
         {
             // $actual_link = explode('/', get_site_url() . $_SERVER['REQUEST_URI']);
-            $actual_link  = preg_split('/(\/|\?)/', get_site_url() . $_SERVER['REQUEST_URI']);
+            $requestUri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+            $actual_link  = preg_split('/(\/|\?)/', get_site_url() . $requestUri);
 
 
             if (in_array('product_feed', $actual_link) && in_array('reviews', $actual_link)) {
@@ -1592,7 +1618,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                 if ($this->shouldHideProductReviews()) {
                     unset($tabs['reviews']);
                 }
-            } else if (in_array(get_option('REVIEWSio_product_review_widget'), array('tab', 'both'))) {
+            } else if (in_array(get_option('REVIEWSio_polaris_review_widget'), array('0', '')) && in_array(get_option('REVIEWSio_product_review_widget'), array('tab', 'both'))) {
                 $tabs['reviews'] = array(
                     'title'    => !empty(get_option('REVIEWSio_reviews_tab_name')) ? esc_html(get_option('REVIEWSio_reviews_tab_name'))  : 'Reviews',
                     'callback' => array($this, 'productReviewWidget'),
@@ -1612,7 +1638,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                 );
             }
 
-            if ((get_option('REVIEWSio_polaris_review_widget') != "tab") && (get_option('REVIEWSio_product_review_widget') != "tab")) {
+            if ((get_option('REVIEWSio_polaris_review_widget') != "tab") && !(in_array(get_option('REVIEWSio_polaris_review_widget'), array('0', '')) && get_option('REVIEWSio_product_review_widget') == "tab")) {
                 unset($tabs['reviews']);
             }
 
@@ -1631,7 +1657,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                 if (!$this->shouldHideProductReviews()) {
                     $this->polarisReviewWidget();
                 }
-            } else if (in_array(get_option('REVIEWSio_product_review_widget'), array('summary', '1', 'both'))) {
+            } else if (in_array(get_option('REVIEWSio_polaris_review_widget'), array('0', '')) && in_array(get_option('REVIEWSio_product_review_widget'), array('summary', '1', 'both'))) {
                 if (!$this->shouldHideProductReviews()) {
                     $this->productReviewWidget();
                 }
@@ -1728,21 +1754,22 @@ if (!class_exists('WooCommerce_Reviews')) {
              * We define the default styles and options in these Heredocs, they can be overridden by the user in the admin.
              */
 
-            $header_options = <<<PRODUCT_REVIEWS_WIDGET_HEADER_OPTIONS
+            $header_options = <<<'PRODUCT_REVIEWS_WIDGET_HEADER_OPTIONS'
                 header: {
                     enable_summary: true,
                     enable_ratings: true,
                     enable_attributes: true,
                     enable_image_gallery: true,
                     enable_percent_recommended: false,
-                    enable_write_review: $write_a_review,
+                    enable_write_review: %s,
                     enable_ask_question: true,
                     enable_sub_header: true,
                 },
             PRODUCT_REVIEWS_WIDGET_HEADER_OPTIONS;
-            $header_options = !empty(get_option('REVIEWSio_widget_custom_header_config')) ? wp_kses(get_option('REVIEWSio_widget_custom_header_config'), []) : $header_options;
+            $header_options = sprintf($header_options, $write_a_review);
+            $header_options = !empty(get_option('REVIEWSio_widget_custom_header_config')) ? get_option('REVIEWSio_widget_custom_header_config') : $header_options;
 
-            $filter_options = <<<PRODUCT_REVIEWS_WIDGET_FILTER_OPTIONS
+            $filter_options = <<<'PRODUCT_REVIEWS_WIDGET_FILTER_OPTIONS'
                 filtering: {
                     enable: true,
                     enable_text_search: true,
@@ -1752,9 +1779,9 @@ if (!class_exists('WooCommerce_Reviews')) {
                     enable_attributes_filters: true,
                 },
             PRODUCT_REVIEWS_WIDGET_FILTER_OPTIONS;
-            $filter_options = !empty(get_option('REVIEWSio_widget_custom_filtering_config')) ? wp_kses(get_option('REVIEWSio_widget_custom_filtering_config'), []) : $filter_options;
+            $filter_options = !empty(get_option('REVIEWSio_widget_custom_filtering_config')) ? get_option('REVIEWSio_widget_custom_filtering_config') : $filter_options;
 
-            $reviews_options = <<<PRODUCT_REVIEWS_WIDGET_REVIEWS_OPTIONS
+            $reviews_options = <<<'PRODUCT_REVIEWS_WIDGET_REVIEWS_OPTIONS'
                 reviews: {
                     enable_avatar: true,
                     enable_reviewer_name: true,
@@ -1773,18 +1800,18 @@ if (!class_exists('WooCommerce_Reviews')) {
                     enable_date: true,
                 },
             PRODUCT_REVIEWS_WIDGET_REVIEWS_OPTIONS;
-            $reviews_options = !empty(get_option('REVIEWSio_widget_custom_reviews_config')) ? wp_kses(get_option('REVIEWSio_widget_custom_reviews_config'), []) : $reviews_options;
+            $reviews_options = !empty(get_option('REVIEWSio_widget_custom_reviews_config')) ? get_option('REVIEWSio_widget_custom_reviews_config') : $reviews_options;
 
-            $options = <<<PRODUCT_REVIEWS_WIDGET_OPTIONS
+            $options = <<<'PRODUCT_REVIEWS_WIDGET_OPTIONS'
                 options: {
-                    types: '$types',
-                    lang: '$lang',
+                    types: '%s',
+                    lang: '%s',
                     layout: '',
-                    per_page: $per_page,
-                    enable_sentiment_analysis: $sentiment_analysis,
+                    per_page: %s,
+                    enable_sentiment_analysis: %s,
                     product_review: {
-                        sku: '$sku',
-                        min_rating: '$min_rating',
+                        sku: '%s',
+                        min_rating: '%s',
                         hide_if_no_results: false,
                         enable_rich_snippets: false,
                     },
@@ -1792,15 +1819,16 @@ if (!class_exists('WooCommerce_Reviews')) {
                         hide_if_no_results: false,
                         enable_ask_question: true,
                         show_dates: true,
-                        grouping: '$sku',
+                        grouping: '%s',
                     },
-                    $header_options
-                    $filter_options
-                    $reviews_options
+                    %s
+                    %s
+                    %s
                 },
             PRODUCT_REVIEWS_WIDGET_OPTIONS;
+            $options = sprintf($options, $types, $lang, $per_page, $sentiment_analysis, $sku, $min_rating, $sku, $header_options, $filter_options, $reviews_options);
 
-            $styles = <<<PRODUCT_REVIEWS_WIDGET_STYLES
+            $styles = <<<'PRODUCT_REVIEWS_WIDGET_STYLES'
                styles: {
                     '--base-font-size': '16px',
 
@@ -1822,7 +1850,7 @@ if (!class_exists('WooCommerce_Reviews')) {
                     '--secondary-button-border-color': '#0E1311',
                     '--secondary-button-text-color': '#0E1311',
 
-                    '--common-star-color': '$color',
+                    '--common-star-color': '%s',
                     '--common-star-disabled-color': 'rgba(0,0,0,0.25)',
                     '--medium-star-size': '22px',
                     '--small-star-size': '19px',
@@ -1894,29 +1922,32 @@ if (!class_exists('WooCommerce_Reviews')) {
                     '--pagination-tab-border-width': '3px',
                 },
             PRODUCT_REVIEWS_WIDGET_STYLES;
-            $styles = !empty(get_option('REVIEWSio_custom_reviews_widget_styles')) ? wp_kses(get_option('REVIEWSio_custom_reviews_widget_styles'), []) : $styles;
+            $styles = sprintf($styles, $color);
+            $styles = !empty(get_option('REVIEWSio_custom_reviews_widget_styles')) ? get_option('REVIEWSio_custom_reviews_widget_styles') : $styles;
 
-            $settings = <<<PRODUCT_REVIEWS_SETTINGS
-                $options
-                $styles
+            $settings = <<<'PRODUCT_REVIEWS_SETTINGS'
+                %s
+                %s
             PRODUCT_REVIEWS_SETTINGS;
-            $settings = !empty(get_option('REVIEWSio_polaris_custom_styles')) ? wp_kses(get_option('REVIEWSio_polaris_custom_styles'), []) : $settings;
+            $settings = sprintf($settings, $options, $styles);
+            $settings = !empty(get_option('REVIEWSio_polaris_custom_styles')) ? get_option('REVIEWSio_polaris_custom_styles') : $settings;
 
-            $widget = <<<PRODUCT_REVIEWS_WIDGET
+            $widget = <<<'PRODUCT_REVIEWS_WIDGET'
                 window.addEventListener('load', function() {
                     let REVIEWS_WIDGET_OPTIONS = {
-                        store: '$store',
+                        store: '%s',
                         widget: 'polaris',
-                        $settings
+                        %s
                     };
 
-                    let REVIEWS_WIDGET_SKU = '$sku';
+                    let REVIEWS_WIDGET_SKU = '%s';
                     REVIEWS_WIDGET_OPTIONS.options.product_review.sku = REVIEWS_WIDGET_SKU;
                     REVIEWS_WIDGET_OPTIONS.options.questions.grouping = REVIEWS_WIDGET_SKU;
 
-                    new ReviewsWidget('#widget-$this->numWidgets', REVIEWS_WIDGET_OPTIONS);
+                    new ReviewsWidget('#widget-%d', REVIEWS_WIDGET_OPTIONS);
                 });
             PRODUCT_REVIEWS_WIDGET;
+            $widget = sprintf($widget, $store, $settings, $sku, $this->numWidgets);
 
             wp_register_script('reviewsio-polaris-' . $this->numWidgets, false, [], $this->appVersion, false);
             wp_enqueue_script('reviewsio-polaris-' . $this->numWidgets);
@@ -1951,13 +1982,22 @@ if (!class_exists('WooCommerce_Reviews')) {
 
             if (!$show_on_front_page && !$show_on_collection_pages) {
                 //show all pages
-                echo wp_kses($footer_script, []);
+                $this->print_footer_script($footer_script);
             } else if ($show_on_front_page && is_front_page()) {
                 // show on front page
-                echo wp_kses($footer_script, []);
+                $this->print_footer_script($footer_script);
             } else if ($show_on_collection_pages && (is_shop() || is_product_category())) {
                 //show on collection pages
-                echo wp_kses($footer_script, []);
+                $this->print_footer_script($footer_script);
+            }
+        }
+
+        private function print_footer_script($footer_script)
+        {
+            if (strpos(ltrim($footer_script), '<') === 0) {
+                echo $footer_script; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            } else {
+                wp_print_inline_script_tag($footer_script);
             }
         }
 
@@ -2024,7 +2064,7 @@ if (!class_exists('WooCommerce_Reviews')) {
             if (get_option('REVIEWSio_enable_footer_scripts') && !empty(get_option('REVIEWSio_custom_footer_hooks'))) {
                 $this->insert_custom_scripts_before_footer();
             } else if (get_option('REVIEWSio_enable_footer_scripts')) {
-                add_action('storefront_before_footer', array($this, 'insert_scripts_before_footer'));
+                add_action(wp_get_theme()->get_template() === 'storefront' ? 'storefront_before_footer' : 'wp_footer', array($this, 'insert_scripts_before_footer'));
             }
 
             if (!get_option('REVIEWSio_disable_elementor_blocks')) {
@@ -2034,13 +2074,13 @@ if (!class_exists('WooCommerce_Reviews')) {
                 add_action('elementor/widgets/register', array('ElementorFunctions', 'unregister_widgets'));
             }
 
-            if (is_admin() && isset($_GET['page']) && is_string($_GET['page']) && trim($_GET['page']) === 'reviewscouk') {
-                if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'GET' && (!isset($_GET['_wpnonce']) || !wp_verify_nonce($_GET['_wpnonce'], 'reviewscouk_menu_nonce'))) {
+            if (is_admin() && isset($_GET['page']) && is_string($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'reviewscouk') {
+                if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'GET' && (!isset($_GET['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'reviewscouk_menu_nonce'))) {
                     //wp_die('Nonce verification failed.');
                 }
             }
 
-            if (isset($_GET["page"]) && is_string($_GET["page"]) && trim($_GET["page"]) == 'reviewscouk') {
+            if (isset($_GET["page"]) && is_string($_GET["page"]) && sanitize_text_field(wp_unslash($_GET["page"])) == 'reviewscouk') {
                 add_action('admin_enqueue_scripts', 'reviewsio_admin_scripts');
             }
         }
@@ -2163,15 +2203,15 @@ if (class_exists('WooCommerce_Reviews')) {
 
     // Add a link to the settings page onto the plugin page
     if (isset($woocommercereviews)) {
-        function woocommercereviews_settings_link($links)
+        function reviewsio_settings_link($links)
         {
             $nonce = wp_create_nonce('reviewscouk_menu_nonce');
-            $settings_link = '<a href="options-general.php?page=reviewscouk&_wpnonce=' . esc_attr($nonce) . '">' . __('Settings', 'woocommercereviews') . '</a>';
+            $settings_link = '<a href="options-general.php?page=reviewscouk&_wpnonce=' . esc_attr($nonce) . '">' . __('Settings', 'reviewscouk-for-woocommerce') . '</a>';
             array_unshift($links, $settings_link);
             return $links;
         }
 
         $plugin = plugin_basename(__FILE__);
-        add_filter("plugin_action_links_$plugin", 'woocommercereviews_settings_link');
+        add_filter("plugin_action_links_$plugin", 'reviewsio_settings_link');
     }
 }

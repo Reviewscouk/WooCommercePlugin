@@ -10,7 +10,7 @@ class ElementorFunctions
         $elements_manager->add_category(
             'reviewsio',
             [
-                'title' => esc_html__( 'REVIEWS.io Widgets', 'textdomain' ),
+                'title' => esc_html__( 'REVIEWS.io Widgets', 'reviewscouk-for-woocommerce' ),
                 'icon'  => 'fa fa-plug',
             ]
         );
@@ -28,12 +28,12 @@ class ElementorFunctions
         require_once( __DIR__ . '/elementor-widgets/rating-bar.php' );
         require_once( __DIR__ . '/elementor-widgets/carousel.php' );
 
-        $widgets_manager->register( new \ProductReviewsWidget() );
-        $widgets_manager->register( new \RatingSnippet() );
-        $widgets_manager->register( new \NuggetsWidget() );
-        $widgets_manager->register( new \UgcWidget() );
-        $widgets_manager->register( new \RatingBarWidget() );
-        $widgets_manager->register( new \CarouselWidget() );
+        $widgets_manager->register( new \Reviewsio_ProductReviewsWidget() );
+        $widgets_manager->register( new \Reviewsio_RatingSnippet() );
+        $widgets_manager->register( new \Reviewsio_NuggetsWidget() );
+        $widgets_manager->register( new \Reviewsio_UgcWidget() );
+        $widgets_manager->register( new \Reviewsio_RatingBarWidget() );
+        $widgets_manager->register( new \Reviewsio_CarouselWidget() );
     }
 
     /**
@@ -41,11 +41,11 @@ class ElementorFunctions
      */
     public static function unregister_widgets( $widgets_manager ) 
     {
-        $widgets_manager->unregister( 'ProductReviewsWidget' );
-        $widgets_manager->unregister( 'RatingSnippet' );
-        $widgets_manager->unregister( 'NuggetsWidget' );
-        $widgets_manager->unregister( 'UgcWidget' );
-        $widgets_manager->unregister( 'RatingBarWidget' );
-        $widgets_manager->unregister( 'CarouselWidget' );
+        $widgets_manager->unregister( 'Reviewsio_ProductReviewsWidget' );
+        $widgets_manager->unregister( 'Reviewsio_RatingSnippet' );
+        $widgets_manager->unregister( 'Reviewsio_NuggetsWidget' );
+        $widgets_manager->unregister( 'Reviewsio_UgcWidget' );
+        $widgets_manager->unregister( 'Reviewsio_RatingBarWidget' );
+        $widgets_manager->unregister( 'Reviewsio_CarouselWidget' );
     }
 }
