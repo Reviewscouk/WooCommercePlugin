@@ -1408,10 +1408,10 @@ if (!class_exists('WooCommerce_Reviews')) {
                         "@type" => "Product",
                         "name" => $prod->get_name(),
                         "image" => $image[0] ?? '',
-                        "description" => apply_filters('REVIEWSio_description', wp_strip_all_tags($prod->get_description()), $prod),
+                        "description" => apply_filters('REVIEWSio_description', html_entity_decode(wp_strip_all_tags($prod->get_description()), ENT_QUOTES, 'UTF-8'), $prod),
                         "brand" => [
                             "@type" => "Brand",
-                            "name" => apply_filters('REVIEWSio_brand', (!empty($brand) ? $brand : get_bloginfo("name")), $prod)
+                            "name" => apply_filters('REVIEWSio_brand', html_entity_decode((!empty($brand) ? $brand : get_bloginfo("name")), ENT_QUOTES, 'UTF-8'), $prod)
                         ],
                         "offers" => json_decode('[' . rtrim(wp_kses($offer, []), ',') . ']')
                     ];
@@ -1432,10 +1432,10 @@ if (!class_exists('WooCommerce_Reviews')) {
                             "@type": "Product",
                             "name": ' . wp_json_encode($prod->get_name()) . ',
                             image: ' . wp_json_encode($image[0] ?? "") . ',
-                            description: ' . wp_json_encode(apply_filters('REVIEWSio_description', wp_strip_all_tags($prod->get_description()), $prod)) . ',
+                            description: ' . wp_json_encode(apply_filters('REVIEWSio_description', html_entity_decode(wp_strip_all_tags($prod->get_description()), ENT_QUOTES, 'UTF-8'), $prod)) . ',
                             brand: {
                             "@type": "Brand",
-                            name: ' . wp_json_encode(apply_filters('REVIEWSio_brand', (!empty($brand) ? $brand : get_bloginfo("name")), $prod)) . '
+                            name: ' . wp_json_encode(apply_filters('REVIEWSio_brand', html_entity_decode((!empty($brand) ? $brand : get_bloginfo("name")), ENT_QUOTES, 'UTF-8'), $prod)) . '
                             },
                             ' . wp_kses(apply_filters('REVIEWSio_snippet', "", $prod), []) . '
                             offers: [' . ($offer) . ']
