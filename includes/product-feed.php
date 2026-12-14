@@ -35,7 +35,7 @@ if (WP_Filesystem()) {
         header('Content-Length: ' . $wp_filesystem->size($csvFilePath));
         ob_clean();
         flush();
-        echo $wp_filesystem->get_contents($csvFilePath); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        readfile($csvFilePath); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- streams large feeds without loading them into memory
         exit;
     }
 

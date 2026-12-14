@@ -2,6 +2,7 @@
 Contributors: Reviewscouk
 Tags: Reviews, Seller Ratings, Google Reviews, Company Reviews, Stars in Adwords
 Author URI: https://www.reviews.io
+Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable Tag: 1.6.0
@@ -75,6 +76,13 @@ Checkout the REVIEWS.io Changelog which outlines all of the feature updates & re
 * Update - Settings are sanitized when saved
 * Update - Color picker files are now bundled with the plugin instead of loaded from a CDN
 * Update - Text domain, function and class names now use the plugin prefix
+* Update - WooCommerce is now declared as a required plugin
+* Fix - Saving settings no longer clears options that are not on the submitted form
+* Fix - Nuggets widget no longer turns on after saving the settings page without changes
+* Fix - Footer custom script now runs on every theme (previously only Storefront, and shown as text)
+* Fix - Legacy product reviews widget only shows when no Polaris widget placement is set
+* Fix - Widget configs containing characters such as && or > no longer stop the widget loading
+* Note - The REVIEWSio_description and REVIEWSio_brand filters now receive plain text instead of HTML-escaped text
 
 = 1.5.9 =
 * Fix - Verify the product feed URL is reachable before registering it, to avoid failures from firewalls or broken permalink rewrites

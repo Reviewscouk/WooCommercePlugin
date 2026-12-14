@@ -19,8 +19,10 @@ if (is_admin() && isset($_GET['page']) && !is_string($_GET['page'])) { // phpcs:
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Version: 1.6.0
  *
+ * Requires at least: 5.7
+ * Requires PHP: 7.4
  * WC requires at least: 3.0.0
- * WC tested up to: 8.0.3
+ * WC tested up to: 11.3
  */
 
 require_once(__DIR__ . '/includes/elementor-functions.php');
@@ -252,11 +254,12 @@ if (!class_exists('WooCommerce_Reviews')) {
 
             foreach ($options as $o) {
                 $sanitizeCallback = in_array($o, $textareaOptions) ? 'sanitize_textarea_field' : 'sanitize_text_field';
-                register_setting('woocommerce-reviews', $optionsPrefix . $o, ['sanitize_callback' => function ($value) use ($sanitizeCallback, $optionsPrefix, $o, $checkboxOptions) {
+                register_setting('woocommerce-reviews', $optionsPrefix . $o, ['sanitize_callback' => function ($value) use ($sanitizeCallback, $optionsPrefix, $o, $checkboxOptions, $textareaOptions) {
                     if ($value === null && !in_array($o, $checkboxOptions)) {
                         return get_option($optionsPrefix . $o);
                     }
-                    if ($o === 'footer_custom_script' && current_user_can('unfiltered_html')) {
+                    // Store CSS/JS fields as typed for users allowed raw HTML; sanitizing strips %XX and escapes <.
+                    if (in_array($o, $textareaOptions) && current_user_can('unfiltered_html')) {
                         return $value;
                     }
                     return $sanitizeCallback($value);
