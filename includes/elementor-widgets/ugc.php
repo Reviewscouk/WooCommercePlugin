@@ -1,6 +1,6 @@
 <?php
 
-class UgcWidget extends \Elementor\Widget_Base {
+class Reviewsio_UgcWidget extends \Elementor\Widget_Base {
 
 	public function get_name() 
 	{
@@ -9,7 +9,7 @@ class UgcWidget extends \Elementor\Widget_Base {
 
 	public function get_title() 
 	{
-		return esc_html__( 'UGC Widget', 'textdomain' );
+		return esc_html__( 'UGC Widget', 'reviewscouk-for-woocommerce' );
 	}
 
 	public function get_icon() 
@@ -48,7 +48,7 @@ class UgcWidget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			[
-				'label' => esc_html__( 'Widget Settings', 'textdomain' ),
+				'label' => esc_html__( 'Widget Settings', 'reviewscouk-for-woocommerce' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -71,8 +71,8 @@ class UgcWidget extends \Elementor\Widget_Base {
 			'widget_id',
 			[
 				'type' => \Elementor\Controls_Manager::TEXT,
-				'label' => esc_html__( 'Widget Id', 'textdomain' ),
-				'placeholder' => esc_html__( 'Required', 'textdomain' ),
+				'label' => esc_html__( 'Widget Id', 'reviewscouk-for-woocommerce' ),
+				'placeholder' => esc_html__( 'Required', 'reviewscouk-for-woocommerce' ),
 				'description' => "Customise the widget from https://dash.reviews.io/widgets/editor/ugc, and copy its ID to this field.",
 			]
 		);

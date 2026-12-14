@@ -1,11 +1,12 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 if (!defined('ABSPATH')) {
     exit;
 }
 ?>
 
 <div class="wrap">
-    <img src="https://assets.reviews.io/img/all-global-assets/logo/reviewsio-logo.svg" height="40" style="margin-top:15px;" />
+    <img src="<?php echo esc_url(plugins_url('/images/reviewsio-logo.svg', dirname(__FILE__))); ?>" height="40" style="margin-top:15px;" />
     <form id="reviewsio-settings" method="post" action="options.php" autocomplete="off">
         <h2></h2><!-- Alerts Show Here -->
 
@@ -68,7 +69,7 @@ if (!defined('ABSPATH')) {
                 <div id="api-notification" class="GlobalNotification GlobalNotification--warning" style="display: none">
                     <div class="flex-row flex-middle-xxs">
                         <div class="flex-col-xxs-1 u-textCenter--all">
-                            <img class="GlobalNotification__imageIcon" src="https://assets.reviews.io/img/all-global-assets/icons/icon-api--md--colour.svg">
+                            <img class="GlobalNotification__imageIcon" src="<?php echo esc_url(plugins_url('/images/icon-api--md--colour.svg', dirname(__FILE__))); ?>">
                         </div>
                         <div class="flex-col-xxs-11">
                             <div id="api-notification-heading" class="TextHeading TextHeading--xxxxs">
@@ -368,7 +369,7 @@ if (!defined('ABSPATH')) {
                     <div class="flex-col-xxs-3 u-paddingRight--none">
                         <div id="global-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('global')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-star-badge-cog--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-star-badge-cog--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Global Customization</div>
                                 </div>
@@ -376,7 +377,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="product-reviews-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab js-product-reviews-tab isActive" onclick="showWidget('product-reviews')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-review-adverts--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-review-adverts--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Product Reviews Widget</div>
                                 </div>
@@ -384,7 +385,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="rating-snippet-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('rating-snippet')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-three-stars--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-three-stars--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Rating Snippet</div>
                                 </div>
@@ -392,7 +393,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="nuggets-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('nuggets')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-trophy--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-trophy--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Nuggets Widget</div>
                                 </div>
@@ -400,7 +401,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="floating-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('floating')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-floating-widget--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-floating-widget--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Floating Widget</div>
                                 </div>
@@ -408,7 +409,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="ugc-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('ugc')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-influence-widget-fullpage--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-influence-widget-fullpage--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">UGC Widget</div>
                                 </div>
@@ -416,7 +417,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="survey-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('survey')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-notebook-pen--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-notebook-pen--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Survey Widget</div>
                                 </div>
@@ -424,7 +425,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="rating-bar-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('rating-bar')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-rating-box--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-rating-box--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Rating Bar</div>
                                 </div>
@@ -432,7 +433,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="carousel-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('carousel')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-influence-widget-carousel--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-influence-widget-carousel--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Carousel Widget</div>
                                 </div>
@@ -440,7 +441,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="custom-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('custom')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-code--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-code--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Header & Footer</div>
                                 </div>
@@ -448,7 +449,7 @@ if (!defined('ABSPATH')) {
                         </div>
                         <div id="legacy-tab" class="ContentPanelTab ContentPanelTab--vertical ContentPanelTab--gradient-bg--yellow u-paddingTop--sm u-paddingBottom--sm js-widget-tab" onclick="showWidget('legacy')">
                             <div class="flex-row flex-row--noMargin flex-middle-xxs u-flexWrap--nowrap">
-                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="https://assets.reviews.io/img/all-global-assets/icons/icon-timeline--md--colour.svg" alt="">
+                                <img class="ContentPanelTab__icon ContentPanelTab__icon--sm u-marginRight--sm" src="<?php echo esc_url(plugins_url('/images/icon-timeline--md--colour.svg', dirname(__FILE__))); ?>" alt="">
                                 <div>
                                     <div class="TextHeading TextHeading--xxxs u-marginBottom--none">Legacy Widgets</div>
                                 </div>
@@ -469,7 +470,7 @@ if (!defined('ABSPATH')) {
                                                 </p>
                                             </div>
                                             <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                                <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/reviewsio-widgets@2x.png">
+                                                <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/reviewsio-widgets-2x.png', dirname(__FILE__))); ?>">
                                             </div>
                                         </div>
 
@@ -622,7 +623,7 @@ if (!defined('ABSPATH')) {
                                         <div class="GlobalNotification GlobalNotification--sm GlobalNotification--coloured-danger">
                                             <div class="flex-row flex-middle-xxs">
                                                 <div class="flex-col-xxs-1 u-textCenter--all">
-                                                    <img class="GlobalNotification__imageIcon" src="https://assets.reviews.io/img/all-global-assets/icons/icon-warning--md.svg">
+                                                    <img class="GlobalNotification__imageIcon" src="<?php echo esc_url(plugins_url('/images/icon-warning--md.svg', dirname(__FILE__))); ?>">
                                                 </div>
                                                 <div class="flex-col-xxs-11">
                                                     <div class="TextHeading TextHeading--xxxxs">
@@ -652,7 +653,7 @@ if (!defined('ABSPATH')) {
                                                 </ul>
                                             </div>
                                             <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                                <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/thumbnail--elementswidgetv2@2x.png">
+                                                <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/thumbnail--elementswidgetv2-2x.png', dirname(__FILE__))); ?>">
                                             </div>
                                         </div>
 
@@ -763,7 +764,7 @@ if (!defined('ABSPATH')) {
                                                 <div>
                                                     <div class="flex-row flex-row--noMargin flex-start-xxs flex-middle-xxs">
                                                         <div>
-                                                            <img class="u-marginRight--sm u-verticalAlign--top u-marginBottom--none" src="https://assets.reviews.io/img/all-global-assets/icons/icon-settings--sm.svg" style="width: 35px" alt="">
+                                                            <img class="u-marginRight--sm u-verticalAlign--top u-marginBottom--none" src="<?php echo esc_url(plugins_url('/images/icon-settings--sm.svg', dirname(__FILE__))); ?>" style="width: 35px" alt="">
                                                         </div>
 
                                                         <h3 class="TextHeading TextHeading--xxs u-marginBottom--none">
@@ -863,7 +864,7 @@ if (!defined('ABSPATH')) {
                                         <div class="GlobalNotification GlobalNotification--coloured-success u-marginBottom--lg">
                                             <div class="flex-row flex-middle-xxs">
                                                 <div class="flex-col-xxs-1 u-textCenter--all">
-                                                    <img class="GlobalNotification__imageIcon" src="https://assets.reviews.io/img/all-global-assets/icons/icon-code--md--colour.svg">
+                                                    <img class="GlobalNotification__imageIcon" src="<?php echo esc_url(plugins_url('/images/icon-code--md--colour.svg', dirname(__FILE__))); ?>">
                                                 </div>
                                                 <div class="flex-col-xxs-9">
                                                     <div class="TextHeading TextHeading--xxxxs">Use the following shortcode to embed widget on a page:</div>
@@ -897,7 +898,7 @@ if (!defined('ABSPATH')) {
                                                     </p>
                                                 </div>
                                                 <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                                    <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/thumbnail--rating-snippets@2x.png">
+                                                    <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/thumbnail--rating-snippets-2x.png', dirname(__FILE__))); ?>">
                                                 </div>
                                             </div>
 
@@ -1104,7 +1105,7 @@ if (!defined('ABSPATH')) {
                                             </ul>
                                         </div>
                                         <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                            <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/thumbnail--nuggets-widget@2x.png">
+                                            <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/thumbnail--nuggets-widget-2x.png', dirname(__FILE__))); ?>">
                                         </div>
                                     </div>
 
@@ -1125,7 +1126,7 @@ if (!defined('ABSPATH')) {
                                                     ?>
                                                     <select id="js-nuggets" class="Field__input Field__input--globalSelect u-width--100 widget-active-state" style="max-width: none;" name="REVIEWSio_enable_nuggets_widget" onchange="widgetOptionsActiveState(this)">
                                                         <option <?php echo ($enable_nuggets_widget == 1) ? 'selected' : '' ?> value="1">Yes</option>
-                                                        <option <?php echo ($enable_nuggets_widget == 0) ? 'selected' : '' ?> value="0">No</option>
+                                                        <option <?php echo ($enable_nuggets_widget != 1) ? 'selected' : '' ?> value="0">No</option>
                                                     </select>
                                                     <div class="Field__label">
                                                         Setting
@@ -1185,7 +1186,7 @@ if (!defined('ABSPATH')) {
                                         <div class="GlobalNotification GlobalNotification--coloured-success u-marginBottom--lg">
                                             <div class="flex-row flex-middle-xxs">
                                                 <div class="flex-col-xxs-1 u-textCenter--all">
-                                                    <img class="GlobalNotification__imageIcon" src="https://assets.reviews.io/img/all-global-assets/icons/icon-code--md--colour.svg">
+                                                    <img class="GlobalNotification__imageIcon" src="<?php echo esc_url(plugins_url('/images/icon-code--md--colour.svg', dirname(__FILE__))); ?>">
                                                 </div>
                                                 <div class="flex-col-xxs-9">
                                                     <div class="TextHeading TextHeading--xxxxs">Use the following shortcode to embed widget on a page:</div>
@@ -1217,7 +1218,7 @@ if (!defined('ABSPATH')) {
                                                 </p>
                                             </div>
                                             <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                                <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/thumbnail--floating-widget--center--custom@2x.png">
+                                                <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/thumbnail--floating-widget--center--custom-2x.png', dirname(__FILE__))); ?>">
                                             </div>
                                         </div>
 
@@ -1314,7 +1315,7 @@ if (!defined('ABSPATH')) {
                                                 </p>
                                             </div>
                                             <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                                <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/thumbnail--ugc-widget@2x.png">
+                                                <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/thumbnail--ugc-widget-2x.png', dirname(__FILE__))); ?>">
                                             </div>
                                         </div>
 
@@ -1356,7 +1357,7 @@ if (!defined('ABSPATH')) {
                                             <div class="GlobalNotification GlobalNotification--coloured-success u-marginBottom--lg">
                                                 <div class="flex-row flex-middle-xxs">
                                                     <div class="flex-col-xxs-1 u-textCenter--all">
-                                                        <img class="GlobalNotification__imageIcon" src="https://assets.reviews.io/img/all-global-assets/icons/icon-code--md--colour.svg">
+                                                        <img class="GlobalNotification__imageIcon" src="<?php echo esc_url(plugins_url('/images/icon-code--md--colour.svg', dirname(__FILE__))); ?>">
                                                     </div>
                                                     <div class="flex-col-xxs-9">
                                                         <div class="TextHeading TextHeading--xxxxs">Use the following shortcode to embed widget on a page:</div>
@@ -1387,7 +1388,7 @@ if (!defined('ABSPATH')) {
                                                 </p>
                                             </div>
                                             <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                                <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/thumbnail--survey-widget--center--minimal--thumbs@2x.png">
+                                                <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/thumbnail--survey-widget--center--minimal--thumbs-2x.png', dirname(__FILE__))); ?>">
                                             </div>
                                         </div>
 
@@ -1476,7 +1477,7 @@ if (!defined('ABSPATH')) {
                                                 </p>
                                             </div>
                                             <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                                <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/thumbnail--rating-bar-widget--top--1@2x.png">
+                                                <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/thumbnail--rating-bar-widget--top--1-2x.png', dirname(__FILE__))); ?>">
                                             </div>
                                         </div>
 
@@ -1518,7 +1519,7 @@ if (!defined('ABSPATH')) {
                                             <div class="GlobalNotification GlobalNotification--coloured-success u-marginBottom--lg">
                                                 <div class="flex-row flex-middle-xxs">
                                                     <div class="flex-col-xxs-1 u-textCenter--all">
-                                                        <img class="GlobalNotification__imageIcon" src="https://assets.reviews.io/img/all-global-assets/icons/icon-code--md--colour.svg">
+                                                        <img class="GlobalNotification__imageIcon" src="<?php echo esc_url(plugins_url('/images/icon-code--md--colour.svg', dirname(__FILE__))); ?>">
                                                     </div>
                                                     <div class="flex-col-xxs-9">
                                                         <div class="TextHeading TextHeading--xxxxs">Use the following shortcode to embed widget on a page:</div>
@@ -1550,7 +1551,7 @@ if (!defined('ABSPATH')) {
                                                 </p>
                                             </div>
                                             <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                                <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/thumbnail--carousel-sideheader-cards-widget@2x.png">
+                                                <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/thumbnail--carousel-sideheader-cards-widget-2x.png', dirname(__FILE__))); ?>">
                                             </div>
                                         </div>
 
@@ -1620,7 +1621,7 @@ if (!defined('ABSPATH')) {
                                         <div class="GlobalNotification GlobalNotification--coloured-success u-marginBottom--lg u-marginTop--lg">
                                             <div class="flex-row flex-middle-xxs">
                                                 <div class="flex-col-xxs-1 u-textCenter--all">
-                                                    <img class="GlobalNotification__imageIcon" src="https://assets.reviews.io/img/all-global-assets/icons/icon-code--md--colour.svg">
+                                                    <img class="GlobalNotification__imageIcon" src="<?php echo esc_url(plugins_url('/images/icon-code--md--colour.svg', dirname(__FILE__))); ?>">
                                                 </div>
                                                 <div class="flex-col-xxs-9">
                                                     <div class="TextHeading TextHeading--xxxxs">Use the following shortcode to embed widget on a page:</div>
@@ -1647,7 +1648,7 @@ if (!defined('ABSPATH')) {
                                             </p>
                                         </div>
                                         <div class="flex-col-xxs-12 flex-col-md-6 u-textCenter--all">
-                                            <!-- <img style="max-width:420px" class="u-width--100" src="https://assets.reviews.io/img/all-global-assets/pages/widgets/reviewsio-widgets@2x.png"> -->
+                                            <!-- <img style="max-width:420px" class="u-width--100" src="<?php echo esc_url(plugins_url('/images/reviewsio-widgets-2x.png', dirname(__FILE__))); ?>"> -->
                                         </div>
                                     </div>
                                     <div class="u-hr u-marginTop--md u-marginBottom--md"></div>
@@ -1842,7 +1843,7 @@ if (!defined('ABSPATH')) {
                                                 <div class="flex-row">
                                                     <div class="flex-col-xxs-12 flex-col-sm-6">
                                                         <div class="Field u-marginTop--xxs u-width--100">
-                                                            <textarea class="Field__input u-whiteSpace--prewrap" name="REVIEWSio_widget_custom_css"><?php echo esc_textarea(htmlentities($widget_custom_css)); ?></textarea>
+                                                            <textarea class="Field__input u-whiteSpace--prewrap" name="REVIEWSio_widget_custom_css"><?php echo esc_textarea($widget_custom_css); ?></textarea>
                                                         </div>
                                                     </div>
                                                 </div>

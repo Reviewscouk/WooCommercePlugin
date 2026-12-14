@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	let domain = "";
 
 	jQuery(".js-api-tab").css("display", "block");
-	jQuery(".FlexTabs__item").click(function (e) {
+	jQuery(".FlexTabs__item").on("click", function (e) {
 		e.preventDefault();
 		jQuery(this).addClass("isActive");
 		jQuery(this).siblings().removeClass("isActive");
@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		});
 	});
 
-	jQuery("#reviewsio-settings").keydown(function (event) {
+	jQuery("#reviewsio-settings").on("keydown", function (event) {
 		event.which === 13 && event.preventDefault();
 	});
 
@@ -94,7 +94,7 @@ jQuery.ajax({
 				jQuery("#api-notification-text").text("Configuring store domain.");
 				jQuery("#api-notification").css("display", "block");
 				regionInput.val(region);
-				jQuery("#submit").click();
+				jQuery("#submit").trigger("click");
 			}
 
 			jQuery(".js-validated-user").css("display", "block");
@@ -234,18 +234,18 @@ function addNewAttribute(newValue, list, tags) {
 	let newFeed = feed.join(", ");
 
 	feedAttrInput.val(newFeed);
-	newFeedAttrInput.val("").focus();
+	newFeedAttrInput.val("").trigger("focus");
 	toggleNotification();
 	formatDataFeed(list, tags);
 
-	jQuery(`#${tags} li span`).click(function () {
+	jQuery(`#${tags} li span`).on("click", function () {
 		removeDataFeed(jQuery(this).attr("data-title"), list);
 		jQuery(this).parent().remove();
 	});
 }
 
 jQuery(document).ready(function () {
-	jQuery(".tags li span").click(function () {
+	jQuery(".tags li span").on("click", function () {
 		let list = jQuery(this).parent().parent().parent().parent().prev().attr('id');
 		let listItem = jQuery(this);
 

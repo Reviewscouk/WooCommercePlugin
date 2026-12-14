@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -11,14 +12,14 @@ use Automattic\WooCommerce\Utilities\OrderUtil;
  * Check WooCommerce HPOS option is enabled
  *
  */
-function is_hpos_enabled()
+function reviewsio_is_hpos_enabled()
 {
     return OrderUtil::custom_orders_table_usage_is_enabled();
 }
 
-function get_order_details($o)
+function reviewsio_get_order_details($o)
 {
-    $using_hpos = is_hpos_enabled();
+    $using_hpos = reviewsio_is_hpos_enabled();
 
     if ($using_hpos) {
         $order = wc_get_order($o->get_id());
@@ -68,7 +69,7 @@ $hpos_args = array(
 );
 
 $i = 0;
-$using_hpos  = is_hpos_enabled();
+$using_hpos  = reviewsio_is_hpos_enabled();
 $productArray[] = ['order id', 'customer name', 'email', 'sku', 'date'];
 
 if ($using_hpos) {
@@ -78,7 +79,7 @@ if ($using_hpos) {
 }
 
 foreach ($orders as $o) {
-    $order_details = get_order_details($o);
+    $order_details = reviewsio_get_order_details($o);
 
     if (!$order_details) {
         continue;
@@ -133,7 +134,7 @@ if (WP_Filesystem()) {
 
     // Convert the product array to CSV formatted string
     foreach ($productArray as $fields) {
-        $csv_content .= implode(',', array_map('esc_csv', $fields)) . "\n";
+        $csv_content .= implode(',', array_map('reviewsio_esc_csv', $fields)) . "\n";
     }
 
     // Output your final sanitized CSV contents
@@ -144,7 +145,7 @@ if (WP_Filesystem()) {
     wp_die('Failed to initialize the WordPress File System API.');
 }
 
-function esc_csv($field)
+function reviewsio_esc_csv($field)
 {
     return '"' . str_replace('"', '""', $field) . '"';
 }

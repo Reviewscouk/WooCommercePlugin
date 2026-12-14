@@ -1,6 +1,6 @@
 <?php
 
-class RatingSnippet extends \Elementor\Widget_Base {
+class Reviewsio_RatingSnippet extends \Elementor\Widget_Base {
 
 	public function get_name() 
     {
@@ -9,7 +9,7 @@ class RatingSnippet extends \Elementor\Widget_Base {
 
 	public function get_title() 
     {
-		return esc_html__( 'Rating Snippet', 'textdomain' );
+		return esc_html__( 'Rating Snippet', 'reviewscouk-for-woocommerce' );
 	}
 
 	public function get_icon() 
@@ -48,7 +48,7 @@ class RatingSnippet extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			[
-				'label' => esc_html__( 'Widget Settings', 'textdomain' ),
+				'label' => esc_html__( 'Widget Settings', 'reviewscouk-for-woocommerce' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
