@@ -2,13 +2,15 @@
 
 ## Installation
 
-Step 1: Go to the Plugins section of your Wordpress installation
+Step 1: Install WordPress. See the [DDEV WordPress quickstart](https://docs.ddev.com/en/stable/users/quickstart/#wordpress).
 
-Step 2: Click 'Add New' and select Upload Plugin.
+Step 2: Go to the Plugins section of your Wordpress installation
 
-Step 3: Upload this plugins ZIP file.
+Step 3: Click 'Add New' and select Upload Plugin.
 
-Step 4: Activate the Plugin
+Step 4: Upload this plugins ZIP file.
+
+Step 5: Activate the Plugin
 
 ## Configuration
 
